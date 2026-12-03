@@ -6,7 +6,7 @@ window.CONFIG = {
   PHOTO: "",                        // e.g. "assets/us.jpg" (put the file in /assets). "" = no photo
   MONSTER: "Grumblor",
   CAFE: "The Tiramisu Nook",
-  METRO: "Starlight Metro",
+  METRO: "Kashmere Gate Metro",
 
   // One question per flying kiss, asked in this order (5 questions = 5 kisses).
   // An answer is correct if it CONTAINS any keyword in "a" (case, spaces and punctuation ignored).
