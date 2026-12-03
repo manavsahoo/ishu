@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ishu's Quest</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%23ff3d7f' d='M1 1h2v1h2V1h2v2H7v1H6v1H5v1H4v1H3V6H2V5H1V4H0V3h1z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header id="intro" class="px wrap">
+  <h1 id="title">QUEST</h1>
+  <p class="tag">a tiny adventure, made with love</p>
+  <img id="photo" class="photo" alt="Us" hidden>
+  <p id="opening" class="msg"></p>
+  <div id="love" class="note"></div>
+  <h2>How to play</h2>
+  <ul class="how">
+    <li>Move: arrow keys or A / D. Jump: Space, Up or W. On a phone, use the buttons under the game.</li>
+    <li>Jump on slimes to stomp them. Spikes hurt, so jump over them and the crates.</li>
+    <li>Grab coins, and reach the monster's lair on the far right.</li>
+    <li>Later, you may need to call for help. Answer five questions only you can know.</li>
+    <li>Every slime, obstacle and coin adds to your score.</li>
+  </ul>
+  <button id="start" class="btn big">START GAME</button>
+</header>
+
+<main id="gameSec" class="wrap" hidden>
+  <div class="hud px">
+    <span>SCORE <b id="score">000000</b></span>
+    <span id="kissRow" aria-label="Flying kisses"></span>
+    <span><button id="mute" class="btn sm" aria-label="Toggle sound">SOUND ON</button> <button id="fs" class="btn sm">FULLSCREEN</button></span>
+  </div>
+  <div id="stage" class="px">
+    <canvas id="game" width="320" height="180"></canvas>
+    <div id="banner" hidden></div>
+    <button id="callBtn" class="btn big" hidden>CALL FOR HELP</button>
+    <div id="caption" hidden></div>
+    <button id="nextBtn" class="btn" hidden>NEXT</button>
+    <div id="modal" class="overlay" hidden>
+      <div class="dlg px" role="dialog" aria-labelledby="q">
+        <p class="ring">CALLING FOR HELP...</p>
+        <p class="who">Who's tied up? Prove you know him!</p>
+        <p class="small" id="qn"></p>
+        <h3 id="q"></h3>
+        <input id="answer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type the secret answer">
+        <p id="msg" class="err" aria-live="polite"></p>
+        <p class="small">Flying kisses: <b id="kcount">0</b>/5</p>
+        <div class="row"><button id="send" class="btn">ANSWER</button><button id="later" class="btn sm alt">LATER</button></div>
+      </div>
+    </div>
+    <div id="death" class="overlay" hidden>
+      <div class="dlg px"><h3>Don't give up baby<br>YOU CAN DO THIS &hearts;</h3><button id="goOn" class="btn big">TRY AGAIN</button></div>
+    </div>
+    <div id="ending" class="overlay" hidden>
+      <div class="dlg px wide">
+        <h3>QUEST COMPLETE!</h3>
+        <table id="tally"></table>
+        <p id="endLine" class="msg"></p>
+        <img id="photo2" class="photo" alt="Us" hidden>
+        <button id="again" class="btn big">PLAY AGAIN</button>
+      </div>
+    </div>
+  </div>
+  <div class="ctrl" aria-label="On-screen controls">
+    <div class="pad"><button id="bL" class="btn pb" aria-label="Left">&#9664;</button><button id="bR" class="btn pb" aria-label="Right">&#9654;</button></div>
+    <button id="bJ" class="btn pb jump" aria-label="Jump">JUMP</button>
+  </div>
+</main>
+<footer class="credit">Made with &hearts; by <span id="creator"></span> &middot; all pixel art and sounds are original</footer>
+<script src="js/config.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
