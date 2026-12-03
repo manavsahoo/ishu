@@ -119,7 +119,7 @@ function submit(){
  if(!S||S.st!=='call')return;                       // gate: only valid while the call is open
  const a=norm($('answer').value);
  if(a&&okAns(a,S.kisses)){S.st='kiss';S.kt=0;$('modal').hidden=true;banner(`${C.HIS_NAME} blows you a flying kiss!`,2000);}
- else{S.wrong++;snd('wrong');$('msg').textContent=S.wrong>=3&&C.HINT?C.HINT:"That's not who I'm looking for. Try again!";const d=document.querySelector('.dlg');if(d&&d.classList){d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake');}}
+ else{S.wrong++;snd('wrong');$('msg').textContent=S.wrong>=3&&C.HINT?C.HINT:"Hawww itna bhi nahi jaante?. Wapas try karo!";const d=document.querySelector('.dlg');if(d&&d.classList){d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake');}}
 }
 function kissLanded(){
  S.kisses++;add('kiss',200,S.p.x,S.p.y-14);snd('kiss');burst(S.p.x+5,S.p.y,16,['#ff3d7f','#ff9bbd','#fff']);
